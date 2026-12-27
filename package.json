@@ -1,0 +1,26 @@
+{
+  "name": "design",
+  "version": "1.0.0",
+  "description": "Offline Android architectural editor with Pascal exchange",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/model.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fasadmaser/DJALKA-3D-DESIGN.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/fasadmaser/DJALKA-3D-DESIGN/issues"
+  },
+  "homepage": "https://github.com/fasadmaser/DJALKA-3D-DESIGN#readme",
+  "dependencies": {
+    "@pascal-app/cli": "^1.1.6",
+    "@pascal-app/core": "^1.1.6",
+    "esbuild": "^0.28.2"
+  }
+}

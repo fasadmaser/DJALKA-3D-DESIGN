@@ -1,6 +1,6 @@
 services:
   editor:
-    image: ghcr.io/pascalorg/pascal-editor:latest
+    image: ghcr.io/pascalorg/pascal-editor@sha256:7bcb4c3b088cd89f816c6ea040a8e1c066c0b4b715a60db406655948e5f865b2
     restart: unless-stopped
     ports:
       - '127.0.0.1:3000:3000'

@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'"><title>DJALKA 3D DESIGN</title><link rel="stylesheet" href="style.css"></head>
+<body><header><button id="projects" aria-label="Проекты"><svg viewBox="0 0 36 36"><path fill="#d3fa95" d="M1 11 18 1 35 11 18 21Z"/><path fill="white" d="M1 14 16.5 24V35L1 25Z"/><path fill="#79b8a9" d="M35 14 19.5 24V35L35 25Z"/></svg></button><button id="title"><small>DJALKA 3D DESIGN</small><span></span></button><button id="undo" aria-label="Отменить">↶</button><button id="redo" aria-label="Повторить">↷</button></header>
+<main><canvas id="gl"></canvas><canvas id="plan"></canvas>
+<section id="top"><div class="pill"><button id="two">План</button><button id="three">3D</button></div><button id="level"></button></section>
+<div id="tools"><button id="cut" aria-label="Скрыть крышу"></button><button id="home" aria-label="Показать всё">⌖</button><button id="plus">+</button><button id="minus">−</button></div>
+<div id="toast" role="status"></div><button id="detail"></button><span id="hint"></span></main>
+<nav><button id="build"></button><button id="furnish"></button><button id="outside"></button><button id="objects"></button><button id="cost"></button></nav>
+<dialog id="panel"><div class="head"><h2></h2><button id="close" aria-label="Закрыть">×</button></div><div id="body"></div></dialog>
+<input type="file" id="file" accept=".json" hidden><script type="module" src="app.js"></script></body></html>
