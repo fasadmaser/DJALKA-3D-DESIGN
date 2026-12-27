@@ -1,0 +1,13 @@
+services:
+  editor:
+    image: ghcr.io/pascalorg/pascal-editor:latest
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3000:3000'
+    environment:
+      PASCAL_ADMIN_PASSWORD: ${PASCAL_ADMIN_PASSWORD:?Set a strong admin password}
+      PASCAL_PUBLIC_URL: ${PASCAL_PUBLIC_URL:?Set HTTPS public URL}
+    volumes:
+      - pascal-data:/data
+volumes:
+  pascal-data:
