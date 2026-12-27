@@ -1,19 +1,29 @@
 # DJALKA 3D DESIGN
 
-Android-first construction design editor. Status: initialization; editor and APK not yet installed.
+[Скачать APK 1.0 для ARM64](https://github.com/fasadmaser/DJALKA-3D-DESIGN/releases/download/v1.0.0/DJALKA-3D-Design-1.0-arm64.apk) · [Установка Pascal и MCP](DEPLOYMENT.md) · [Проверки и ограничения](RELEASE.md)
 
-## Requirements
-- 2D plans and 3D house editing, dimensions, floors, roofs, openings.
-- Facades: clinker, plaster, decorative profiles; yards, paving, fences, gates.
-- Interior finishes and furniture catalogs.
-- Net surface areas excluding openings, linear quantities, material waste, unit prices and estimates.
-- Touch UI in Russian, offline projects, import/export, optional authenticated AI integration.
+Android 10+, актуальный Android System WebView. В APK входят локальный редактор, Three.js, схемы Pascal и библиотека ARM64 для расчётов. Интернет приложению не требуется. Для 3D используются WebGL 2 или программная проекция. Проверить доступность WebGPU можно в меню проекта → «Движок и лицензии».
 
-## Implementation
-Evaluate commercially compatible open-source editors before importing. MeWeGo/floorplanner is PolyForm Noncommercial and must not be incorporated for commercial use without permission. Preserve all upstream license notices. Prefer browser/PWA architecture with Android packaging after mobile tests. Do not copy proprietary catalogs without permission.
+## Первый проект
 
-## Acceptance
-Verify real editing, save/reopen, accurate quantity calculations, Android touch and performance, and APK build. Do not claim AI integration until tested.
+1. Откройте пример. Вращайте дом пальцем, меняйте масштаб двумя пальцами. В «Плане» выберите объект и перетащите. Шаг сетки 1 м.
+2. В «Строить» добавьте стену. В её карточке задайте размеры и проёмы. Для следующего уровня нажмите кнопку этажа. Доступно до 12 уровней с шагом 3 м и до 400 объектов.
+3. Выберите отделку, добавьте карниз, пилястру, мебель, мощение, ограду или ворота. Есть 16 типов объектов и 13 цветовых вариантов материалов.
+4. Введите свои цены и запас в карточках. В смете проёмы вычитаются из площади одной стороны стены. Расчёт предварительный, без труда, доставки и компенсации пересечений деталей.
+5. Нажмите название проекта для создания копии, открытия, импорта или экспорта. Автосохранение находится в данных приложения. Перед удалением или очисткой данных экспортируйте JSON DJALKA в отдельную папку. Импорт ограничен 4 МБ.
 
-## Selected upstream
-Pascal Editor: https://github.com/pascalorg/editor (MIT code). Use official container for initial deployment, retain upstream notices, audit ASSETS.md separately. WebGPU Android compatibility must be tested. Add facade, yard, fence and quantity tools as plugins. MCP requires authenticated connection; no public secrets. Hosted Pascal Next preview is not included in open-source release.
+## Разработка
+
+Для повторения сборки используйте Android studio offline в Actions. Команды компиляции JNI и Gradle приведены в [.github/workflows/android.yml](.github/workflows/android.yml). Нужны JDK 17, Gradle 8.11.1, SDK 35 и NDK. Собранный release без подписи остаётся черновиком. Новые версии подписывайте вне репозитория исходным ключом приложения. Скрипт ci/assemble.py восстанавливает только уже подписанный файл версии 1.0 по точному исходному APK и публичным данным подписи.
+
+Для изменения обмена Pascal выполните npm ci --ignore-scripts и sh bundle.sh под Node 24. Проверки модели и MCP выполняются из корня.
+
+```sh
+node tests/model.mjs
+python3 tests/mcp.py
+python3 tests/pascal.py
+```
+
+Для tests/browser.py нужны Chromium, Python Playwright и запущенный в другом терминале python3 -m http.server 8210 --bind 127.0.0.1 --directory web. В tests/android.py используются координаты эмулятора. Смотрите сохранённые кадры, успешное завершение само по себе не доказывает попадание по кнопкам.
+
+[Pascal Editor](https://github.com/pascalorg/editor) распространяет код по MIT. [Условия ресурсов](https://github.com/pascalorg/editor/blob/main/ASSETS.md) отдельные. APK строит собственную геометрию и не включает каталоги моделей, текстур, звуков и значков Pascal. Уведомления о лицензиях находятся в web/vendor.

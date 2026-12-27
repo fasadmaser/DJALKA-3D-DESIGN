@@ -1,0 +1,24 @@
+name: Publish verified ARM64
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify signed package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download build-52092971899 -p unsigned.apk
+          python3 ci/assemble.py
+          sha256sum -c ci/SHA256SUMS
+          "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify --print-certs DJALKA-3D-Design-1.0-arm64.apk
+          gh release create v1.0.0 DJALKA-3D-Design-1.0-arm64.apk ci/SHA256SUMS --target "$GITHUB_SHA" --title 'DJALKA 3D DESIGN · 1.0 ARM64' --notes-file RELEASE.md

@@ -1,0 +1,15 @@
+{$PASCAL_HOST} {
+  reverse_proxy 127.0.0.1:3000
+}
+{$MCP_HOST} {
+  handle /mcp {
+    reverse_proxy https://127.0.0.1:8443 {
+      transport http {
+        tls_trust_pool file {$MCP_CERT}
+      }
+    }
+  }
+  handle {
+    respond 404
+  }
+}

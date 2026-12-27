@@ -8,3 +8,11 @@ node_modules/
 .gradle/
 **/build/
 app/src/main/jniLibs/
+*.p12
+*.pem
+*.key
+*.apk
+*.log
+__pycache__/
+copy-*.json
+pascal-*.json
