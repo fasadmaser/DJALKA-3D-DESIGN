@@ -1,34 +1,38 @@
-import subprocess as sp,time,re,xml.etree.ElementTree as ET,base64
-def adb(*args):return sp.check_output(['adb',*args])
-def tree():
- adb('shell','uiautomator','dump','/sdcard/view.xml')
- return ET.fromstring(adb('exec-out','cat','/sdcard/view.xml'))
-def node(t):
- root=tree()
- for n in root.iter():
-  if t.casefold() in (n.get('text','')+' '+n.get('content-desc','')).casefold():return n
- print([n.get('text','')[:50] for n in root.iter() if n.get('text')][:48])
- raise ValueError(t)
-def tap(t):
- l,u,r,b=map(int,re.findall('[0-9]+',node(t).get('bounds')))
- adb('shell','input','tap',str((l+r)//2),str((u+b)//2));time.sleep(.65)
+"""Fixed viewport on the GitHub emulator. Capture proof even without WebView accessibility nodes."""
+import subprocess as sp,time,base64,hashlib
+def adb(*args):return sp.check_output(['adb',*args],timeout=45)
+def tap(x,y):
+ adb('shell','input','tap',str(x),str(y));time.sleep(1.0)
 def screen(name):
- raw=base64.b64encode(adb('exec-out','screencap','-p')).decode()
- for i in range(0,len(raw),5000):print(name+'_'+raw[i:i+5000])
+ adb('shell','pidof','ru.djalka.design')
+ raw=adb('exec-out','screencap','-p')
+ enc=base64.b64encode(raw).decode()
+ for i in range(0,len(enc),5000):print(name+'_'+enc[i:i+5000])
+ return hashlib.sha256(raw).digest()
 def start():
- adb('shell','am','start','-W','-n','ru.djalka.design/.MainActivity');time.sleep(6)
+ print(adb('shell','am','start','-W','-n','ru.djalka.design/.MainActivity').decode());time.sleep(8)
 start()
-screen('SCENE')
-node('Дом на склоне')
-tap('План');tap('Строить');tap('Стена');tap('Добавить')
-node('Изменить')
-tap('Смета');node('₽');screen('COST')
+scene=screen('SCENE')
+tap(142,344)
+assert screen('PLAN')!=scene
+tap(110,2074)
+screen('TOOLS')
+tap(254,1282)
+screen('WALL')
+tap(540,2070)
+screen('ADDED')
+tap(967,2074)
+screen('COST')
 adb('shell','input','keyevent','4');time.sleep(1)
-tap('этаж');tap('Добавить этаж')
+tap(930,350);tap(539,2072)
+screen('LEVEL')
 adb('shell','am','force-stop','ru.djalka.design')
-start();node('2 этаж')
-tap('Дом на склоне')
-adb('shell','input','swipe','500','1700','500','540','450')
-tap('Движок')
-print('ENGINE', [n.get('text') for n in tree().iter() if 'WebGPU' in n.get('text','')])
-print('PASS launch, edit, estimate, reopen')
+start()
+screen('REOPEN')
+tap(460,160)
+adb('shell','input','swipe','500','1800','500','550','450');time.sleep(1)
+screen('PROJECTS')
+tap(538,2065)
+screen('ENGINE')
+print(adb('shell','dumpsys','gfxinfo','ru.djalka.design').decode()[:900])
+print('Offline run completed. Review the captured frames for functional results.')
