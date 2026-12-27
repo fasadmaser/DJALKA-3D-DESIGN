@@ -14,3 +14,6 @@ Evaluate commercially compatible open-source editors before importing. MeWeGo/fl
 
 ## Acceptance
 Verify real editing, save/reopen, accurate quantity calculations, Android touch and performance, and APK build. Do not claim AI integration until tested.
+
+## Selected upstream
+Pascal Editor: https://github.com/pascalorg/editor (MIT code). Use official container for initial deployment, retain upstream notices, audit ASSETS.md separately. WebGPU Android compatibility must be tested. Add facade, yard, fence and quantity tools as plugins. MCP requires authenticated connection; no public secrets. Hosted Pascal Next preview is not included in open-source release.
